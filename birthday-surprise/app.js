@@ -219,6 +219,9 @@ function beginCelebration() {
   celebration.classList.remove("hidden");
   celebration.classList.add("countdown-mode");
   musicToggle.hidden = true;
+  birthdayAudio
+    .play()
+    .catch((error) => console.error("Không thể tự phát nhạc:", error));
   const photoStream = document.querySelector("#photoStream");
   photoStream.replaceChildren();
   // Duplicate the secondary photos so a fresh stream keeps rising across the full screen.
@@ -296,11 +299,7 @@ function beginCelebration() {
     }
     countdownNumber.classList.add("hidden");
     celebration.classList.remove("countdown-mode");
-    birthdayAudio
-      .play()
-      .then(() => setMusicState(true))
-      .catch(() => {});
-    if (birthdayAudio.readyState >= 2) musicToggle.hidden = false;
+    musicToggle.hidden = false;
     window.setTimeout(() => {
       birthdayIntro.classList.remove("hidden");
       window.setTimeout(() => {
