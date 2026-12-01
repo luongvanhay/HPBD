@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      // Thay YOUR_ADMIN_UID bằng UID tài khoản quản trị trong Firebase Authentication.
+      return request.auth != null && request.auth.uid == "jQ5WpbnfhkULv9ETWPY5WxR2b6k1";
+    }
+
+    match /birthdayResponses/{responseId} {
+      // Khách chỉ được gửi phản hồi; không được đọc, sửa hoặc xóa dữ liệu.
+      allow create: if
+        request.resource.data.keys().hasAll(["answers", "submittedAt", "page"]) &&
+        request.resource.data.keys().hasOnly(["answers", "submittedAt", "page"]) &&
+        request.resource.data.answers is map &&
+        request.resource.data.answers.keys().hasOnly(["proposal", "note"]) &&
+        (
+          request.resource.data.answers.keys().hasAny(["proposal"]) ||
+          (
+            request.resource.data.answers.keys().hasAny(["note"]) &&
+            request.resource.data.answers.note is string &&
+            request.resource.data.answers.note.size() > 0
+          )
+        ) &&
+        (
+          !request.resource.data.answers.keys().hasAny(["proposal"]) ||
+          (
+            request.resource.data.answers.proposal is string &&
+            request.resource.data.answers.proposal in [" Em đồng ý", "Không"]
+          )
+        ) &&
+        (
+          !request.resource.data.answers.keys().hasAny(["note"]) ||
+          (
+            request.resource.data.answers.note is string &&
+            request.resource.data.answers.note.size() <= 500
+          )
+        ) &&
+        request.resource.data.page == "birthday-surprise";
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff1f6" />
+    <title>A Little Birthday Surprise</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero card">
+        <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+        <div class="cake" aria-hidden="true">🎂</div>
+        <h1>Happy Birthday!</h1>
+        <p class="lead">
+          Hôm nay là ngày đặc biệt của bạn. Hay đẹp trai có món quà tặng bạn.
+        </p>
+        <button class="primary" id="startBtn">Mở món quà <span>♡</span></button>
+      </section>
+
+      <section class="card code-card hidden" id="codeCard" aria-live="polite">
+        <img
+          class="code-photo"
+          src="../images/anhchinh.jpg"
+          alt="Birthday photo"
+        />
+        <div class="question-kicker">MÃ XÁC NHẬN ĐỂ VÀO</div>
+        <h2 class="question-title">Nhập mã đi người đẹp 6 số nha:) </h2>
+        <p class="question-help">Số gì thì tự biết nhé.</p>
+        <form id="codeForm">
+          <label class="field-label" for="giftCode"
+            >Nhập vô đây nè Hehehe </label
+          >
+          <input
+            class="name-input code-input"
+            id="giftCode"
+            type="password"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            aria-describedby="codeError"
+            required
+          />
+          <p class="code-error" id="codeError" role="alert"></p>
+          <button class="primary" type="submit">LỤM </button>
+        </form>
+      </section>
+
+      <section class="celebration hidden" id="celebration" aria-live="polite">
+        <div class="photo-stream" id="photoStream" aria-hidden="true"></div>
+        <div class="star-field" id="starField" aria-hidden="true"></div>
+        <div
+          class="birthday-word-stream"
+          id="birthdayWordStream"
+          aria-hidden="true"
+        ></div>
+        <div class="celebration-content">
+          <div class="countdown-number" id="countdownNumber">3</div>
+          <div class="birthday-intro hidden" id="birthdayIntro">
+            <span
+              class="greeting-decoration greeting-star greeting-star-one"
+              aria-hidden="true"
+              >✦</span
+            >
+            <span
+              class="greeting-decoration greeting-heart greeting-heart-one"
+              aria-hidden="true"
+              >♡</span
+            >
+            <span
+              class="greeting-decoration greeting-star greeting-star-two"
+              aria-hidden="true"
+              >✧</span
+            >
+            <span
+              class="greeting-decoration greeting-heart greeting-heart-two"
+              aria-hidden="true"
+              >♥</span
+            >
+            <div class="greeting-eyebrow">✦ A SPECIAL DAY FOR YOU ✦</div>
+            <h2 class="birthday-headline">
+              <span class="greeting-line greeting-line-first">Chúc mừng</span>
+              <span class="greeting-line greeting-line-second"
+                >sinh nhật, Huyền Xinh iu!</span
+              >
+            </h2>
+            <p class="birthday-subtitle">Happy 20+ Birthday, Princess ♡</p>
+            <button
+              class="letter-icon-button hidden"
+              id="reopenLetterBtn"
+              type="button"
+              aria-label="Mở lại thư chúc mừng"
+              title="Mở lại thư chúc mừng"
+            >
+              <span aria-hidden="true">✉️</span>
+            </button>
+          </div>
+          <div class="birthday-message hidden" id="birthdayMessage">
+            <div class="birthday-card-layout">
+              <button
+                class="birthday-card-close"
+                id="closeLetterBtn"
+                type="button"
+                aria-label="Đóng thư"
+                title="Đóng thư"
+              >
+                <span aria-hidden="true">&times;</span>
+              </button>
+              <img
+                class="birthday-card-photo"
+                src="../images/bia.jpg"
+                alt="Birthday photo"
+              />
+              <p class="birthday-kicker">Gửi Huyền xinh yêu.</p>
+              <div class="birthday-card-paper">
+                <div class="birthday-copy" id="birthdayCopy"></div>
+                <button class="primary hidden" id="continueBtn" type="button">
+                  Tiếp tục nè <span aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="music-toggle is-muted"
+          id="musicToggle"
+          type="button"
+          aria-label="Bật nhạc"
+          aria-pressed="false"
+          hidden
+        >
+          <span aria-hidden="true">♫</span>
+          <span class="visually-hidden" id="musicToggleLabel">Bật nhạc</span>
+        </button>
+      </section>
+
+      <section class="card quiz hidden" id="quizCard" aria-live="polite">
+        <div class="progress-row">
+          <span class="quiz-section-label">
+            <span aria-hidden="true">♡</span>
+            <span id="stepLabel">LỜI NGỎ</span>
+          </span>
+          <span id="progressPercent">02 / 12</span>
+        </div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div id="questionArea"></div>
+        <div class="nav-row">
+          <button class="secondary" id="backBtn" disabled>Quay lại</button>
+          <button class="primary" id="nextBtn" disabled>Tiếp tục →</button>
+        </div>
+      </section>
+
+      <section class="card success hidden" id="successCard">
+        <div class="success-icon">💌</div>
+        <h2>Cảm ơn Huyền đã trả lời!</h2>
+        <p>
+          Câu trả lời đã được gửi đến Hay. Chúc bạn có một ngày sinh nhật thật
+          nhiều niềm vui và những điều dịu dàng.
+        </p>
+        <div class="confetti" aria-hidden="true">✨ 🌷 🎈 ✨</div>
+      </section>
+      <footer>Hay0doDEV <span>♥</span></footer>
+    </main>
+    <dialog
+      class="privacy-dialog"
+      id="privacyNotice"
+      aria-labelledby="privacyNoticeTitle"
+      aria-describedby="privacyNoticeMessage"
+    >
+      <div class="privacy-notice-card">
+        <div class="privacy-notice-icon" aria-hidden="true">🤫</div>
+        <h2 id="privacyNoticeTitle">Ê cái này đọc một mình nhaaa</h2>
+        <p id="privacyNoticeMessage">Đây là mục tế nhị, nhớ xem một mình.</p>
+        <div class="privacy-notice-actions">
+          <button class="secondary" id="privacyCancelBtn" type="button">
+            Để sau
+          </button>
+          <button class="primary" id="privacyContinueBtn" type="button">
+            Mình hiểu, tiếp tục
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <audio
+      id="birthdayAudio"
+      src="../music/intro1.mp3"
+      loop
+      preload="auto"
+    ></audio>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

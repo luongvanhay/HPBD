@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f1"><title>Birthday Dashboard</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<main class="admin-shell">
+  <header class="admin-header"><div><div class="eyebrow">PRIVATE AREA</div><h1>Birthday Dashboard</h1><p class="muted">Những câu trả lời từ món quà của bạn.</p></div><button id="logoutBtn" class="secondary hidden">Đăng xuất</button></header>
+  <section class="card login-card" id="loginPanel">
+    <h2>Đăng nhập quản trị</h2><p class="muted">Chỉ tài khoản được cấp quyền mới xem được câu trả lời.</p>
+    <label class="field-label" for="email">Email</label><input id="email" class="name-input" type="email" autocomplete="username" placeholder="admin@example.com">
+    <label class="field-label" for="password">Mật khẩu</label><input id="password" class="name-input" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+    <button class="primary full" id="loginBtn">Đăng nhập</button><p id="loginError" class="error"></p>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="stats"><div class="card stat"><span class="muted">Tổng phản hồi</span><strong id="totalCount">0</strong></div><div class="card stat"><span class="muted">Mới nhất</span><strong id="latestDate">—</strong></div></div>
+    <div class="card"><div class="table-heading"><h2>Câu trả lời</h2><button id="refreshBtn" class="secondary">Làm mới</button></div><div id="responses" class="responses"><p class="muted">Đang tải...</p></div></div>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>
