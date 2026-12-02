@@ -15,7 +15,7 @@
         <div class="cake" aria-hidden="true">🎂</div>
         <h1>Happy Birthday!</h1>
         <p class="lead">
-          Hôm nay là ngày đặc biệt của bạn. Hay đẹp trai có món quà tặng bạn.
+          Hôm nay là ngày đặc biệt của bạn. Tui có món quà tặng bạn.
         </p>
         <button class="primary" id="startBtn">Mở món quà <span>♡</span></button>
       </section>
@@ -117,9 +117,6 @@
               <p class="birthday-kicker">Gửi Huyền xinh yêu.</p>
               <div class="birthday-card-paper">
                 <div class="birthday-copy" id="birthdayCopy"></div>
-                <button class="primary hidden" id="continueBtn" type="button">
-                  Tiếp tục nè <span aria-hidden="true">&#8594;</span>
-                </button>
               </div>
             </div>
           </div>
@@ -136,54 +133,8 @@
           <span class="visually-hidden" id="musicToggleLabel">Bật nhạc</span>
         </button>
       </section>
-
-      <section class="card quiz hidden" id="quizCard" aria-live="polite">
-        <div class="progress-row">
-          <span class="quiz-section-label">
-            <span aria-hidden="true">♡</span>
-            <span id="stepLabel">LỜI NGỎ</span>
-          </span>
-          <span id="progressPercent">02 / 12</span>
-        </div>
-        <div class="progress"><span id="progressBar"></span></div>
-        <div id="questionArea"></div>
-        <div class="nav-row">
-          <button class="secondary" id="backBtn" disabled>Quay lại</button>
-          <button class="primary" id="nextBtn" disabled>Tiếp tục →</button>
-        </div>
-      </section>
-
-      <section class="card success hidden" id="successCard">
-        <div class="success-icon">💌</div>
-        <h2>Cảm ơn Huyền đã trả lời!</h2>
-        <p>
-          Câu trả lời đã được gửi đến Hay. Chúc bạn có một ngày sinh nhật thật
-          nhiều niềm vui và những điều dịu dàng.
-        </p>
-        <div class="confetti" aria-hidden="true">✨ 🌷 🎈 ✨</div>
-      </section>
-      <footer>Hay0doDEV <span>♥</span></footer>
+      <footer>HDEV <span>♥</span></footer>
     </main>
-    <dialog
-      class="privacy-dialog"
-      id="privacyNotice"
-      aria-labelledby="privacyNoticeTitle"
-      aria-describedby="privacyNoticeMessage"
-    >
-      <div class="privacy-notice-card">
-        <div class="privacy-notice-icon" aria-hidden="true">🤫</div>
-        <h2 id="privacyNoticeTitle">Ê cái này đọc một mình nhaaa</h2>
-        <p id="privacyNoticeMessage">Đây là mục tế nhị, nhớ xem một mình.</p>
-        <div class="privacy-notice-actions">
-          <button class="secondary" id="privacyCancelBtn" type="button">
-            Để sau
-          </button>
-          <button class="primary" id="privacyContinueBtn" type="button">
-            Mình hiểu, tiếp tục
-          </button>
-        </div>
-      </div>
-    </dialog>
     <audio
       id="birthdayAudio"
       src="../music/intro1.mp3"

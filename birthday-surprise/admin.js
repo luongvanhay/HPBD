@@ -6,7 +6,6 @@ import { firebaseConfig } from "./firebase-config.js";
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 const loginPanel=document.querySelector("#loginPanel"), dashboard=document.querySelector("#dashboard"), logoutBtn=document.querySelector("#logoutBtn");
 const labels={
-  proposal:"Lời ngỏ",
   note:"Lời nhắn thêm",
   feeling:"Cảm xúc",
   gift:"Phần yêu thích",
@@ -43,7 +42,7 @@ async function loadResponses(){
       const grid=document.createElement("div");grid.className="answer-grid";
       grid.classList.toggle("single-answer",entries.length===1);
       entries.forEach(([key,answer])=>{
-        const wrap=document.createElement("div");wrap.className=`answer${key==="note"?" answer-note":""}`;const b=document.createElement("b");b.textContent=key==="note"&&!answers.proposal?"Câu trả lời":labels[key];
+        const wrap=document.createElement("div");wrap.className=`answer${key==="note"?" answer-note":""}`;const b=document.createElement("b");b.textContent=labels[key];
         const value=document.createElement("span");value.textContent=typeof answer==="string"&&answer.trim()?answer:"—";wrap.append(b,value);grid.append(wrap);
       });
       card.append(grid);target.append(card);
